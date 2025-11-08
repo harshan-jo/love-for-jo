@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Jo — Bunnylicious 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1: #f5efe6; /* beige */
+  --accent: #00c2bb; /* turquoise */
+  --accent-dark: #00998a;
+  --muted: #6b6b6b;
+}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,Arial;background:linear-gradient(180deg,var(--bg1),#fff);color:#052a28;overflow:hidden}
+/* Bunny cursor CSS fallback for browsers that support cursor URL */
+body{cursor: url('https://cdn-icons-png.flaticon.com/512/616/616408.png') 16 16, auto}
+
+/* ---------- Layout ---------- */
+.app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.card{width:100%;max-width:1100px;background:rgba(255,255,255,0.9);border-radius:18px;box-shadow:0 20px 60px rgba(5,20,20,0.06);overflow:hidden;display:grid;grid-template-columns:1fr 420px}
+.left{position:relative;background:linear-gradient(180deg,rgba(0,194,187,0.04),transparent);min-height:640px;display:flex;align-items:center;justify-content:center}
+.right{padding:20px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-family:'Great Vibes';font-size:26px}
+.h-title{font-weight:800;color:#053236}
+
+/* center text */
+.centerText{position:absolute;left:50%;transform:translateX(-50%);bottom:36px;text-align:center;pointer-events:none;z-index:18}
+.centerText h2{margin:0;font-size:34px;color:#053236}
+.centerText p{margin:6px 0 0 0;color:var(--muted)}
+
+/* Canvas */
+canvas#particles{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* login overlay */
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,248,247,0.95),rgba(250,248,247,0.9));display:flex;align-items:center;justify-content:center;z-index:60}
+.loginBox{width:360px;background:rgba(255,255,255,0.98);border-radius:14px;padding:22px;box-shadow:0 12px 40px rgba(2,40,39,0.06);text-align:center}
+.loginBox h3{margin:0 0 6px 0;font-size:20px}
+.hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+.input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(2,40,39,0.06);margin-bottom:10px;font-size:15px}
+.btn{padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;font-weight:700;cursor:pointer}
+.smallHint{margin-top:8px;font-size:13px;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.open{opacity:1;pointer-events:auto}
+.modalCard{background:white;padding:18px;border-radius:12px;max-width:720px;width:92%}
+
+/* confetti layer */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
+
+/* particles created by cursor */
+.cursor-particle{position:fixed;pointer-events:none;z-index:9999;width:18px;height:18px;border-radius:6px;transform:translate(-50%,-50%);mix-blend-mode:screen}
+
+/* responsive */
+@media (max-width:980px){.card{grid-template-columns:1fr;}.left{min-height:480px}.right{order:2}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card" role="main">
+    <div class="left" id="left">
+      <canvas id="particles"></canvas>
+      <div class="centerText">
+        <h2 id="titleMain">I LOVE YOU, JO</h2>
+        <p id="subtitle">— always with you, Bunnylicious 💙</p>
+      </div>
+      <!-- login overlay (visible at start) -->
+      <div class="overlay" id="overlay">
+        <div class="loginBox">
+          <h3>For Jo — enter the secret</h3>
+          <div class="hint">Username: <strong>harshan_jo</strong> &nbsp; • &nbsp; Password: <strong>•••</strong></div>
+          <input id="inputUser" class="input" placeholder="username" value="" autocomplete="off">
+          <input id="inputPass" class="input" placeholder="password" type="password" autocomplete="off">
+          <button id="loginBtn" class="btn">Unlock</button>
+          <div class="smallHint">Hint: username shows both our names — <em>harshan_jo</em> — password is <strong>721</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="brand">
+          <div class="logo">Jo</div>
+          <div>
+            <div style="font-size:14px;font-weight:700">Bunnylicious</div>
+            <div style="font-size:12px;color:var(--muted)">A little surprise for Jo</div>
+          </div>
+        </div>
+        <div><button id="btn-surprise" class="btn">Surprises</button></div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.9);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(2,40,39,0.04)">
+        <h4 style="margin:6px 0">Memory & Love</h4>
+        <p style="margin:6px 0;color:var(--muted)">A gentle place to remember the pup, celebrate Bunnylicious, and share a hug.</p>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button id="confettiBtn" class="btn" style="background:linear-gradient(90deg,var(--accent),var(--accent-dark))">Confetti</button>
+          <button id="melodyBtn" class="btn">Play Melody</button>
+          <button id="letterBtn" class="btn">Open Letter</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.9);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(2,40,39,0.04)">
+        <h4 style="margin:6px 0">Share</h4>
+        <p style="margin:6px 0;color:var(--muted)">Send this to Jo — copy the file or host it online.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="copyBtn" class="btn">Copy Link</button>
+          <a id="ytLink" class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">Bunnylicious</a>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;color:var(--muted);font-size:13px">Made with love by Harshan ❤️</div>
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="modalCard">
+    <h3 id="modalTitle">Surprise</h3>
+    <p id="modalText">...</p>
+    <div style="text-align:center;margin-top:12px"><button id="closeModal" class="btn">Close</button></div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confettiCanvas"></canvas>
+
+<script>
+/* ---------- Login behavior (single-file) ---------- */
+const overlay = document.getElementById('overlay');
+const loginBtn = document.getElementById('loginBtn');
+const inputUser = document.getElementById('inputUser');
+const inputPass = document.getElementById('inputPass');
+
+const CORRECT_USER = 'harshan_jo';
+const CORRECT_PASS = '721';
+
+function showToast(title){
+  // simple modal reuse
+  openModal(title, '');
+}
+
+loginBtn.addEventListener('click', tryLogin);
+inputPass.addEventListener('keyup', (e)=>{ if(e.key==='Enter') tryLogin(); });
+
+function tryLogin(){
+  const u = (inputUser.value || '').trim().toLowerCase();
+  const p = (inputPass.value || '').trim();
+  if(u === CORRECT_USER && p === CORRECT_PASS){
+    // success: fade overlay
+    overlay.style.transition = 'opacity 600ms ease, transform 600ms ease';
+    overlay.style.opacity = 0; overlay.style.transform = 'scale(.98) translateY(-10px)';
+    setTimeout(()=> overlay.remove(), 700);
+    // start melody and confetti gentle
+    startScene();
+  } else {
+    shake(overlay.querySelector('.loginBox'));
+    openModal('Wrong credentials', 'Hint: username is <strong>harshan_jo</strong> and password is <strong>721</strong>');
+  }
+}
+
+function shake(el){
+  el.animate([ {transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'} ], {duration:400});
+}
+
+/* ---------- Canvas heart & particles ---------- */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = canvas.offsetWidth;
+let H = canvas.height = canvas.offsetHeight;
+
+window.addEventListener('resize', ()=>{ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; buildPoints(); });
+
+function heartXY(t){
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+  return {x,y};
+}
+
+let points = []; const COUNT = 280;
+function buildPoints(){
+  points = [];
+  for(let i=0;i<COUNT;i++){
+    const t = (i/COUNT) * Math.PI * 2;
+    const pos = heartXY(t);
+    const px = W/2 + pos.x * Math.min(W,H) * 0.02;
+    const py = H/2 - pos.y * Math.min(W,H) * 0.02 - 40; // lift
+    points.push({baseX:px, baseY:py,x:px+ (Math.random()-0.5)*6,y:py+(Math.random()-0.5)*6,angle:t,speed:0.0015+Math.random()*0.003,wob:Math.random()*0.9});
+  }
+}
+buildPoints();
+
+const phrase = 'I LOVE YOU JO ';
+let glyphs = [];
+for(let i=0;i<COUNT;i++) glyphs.push(phrase[i % phrase.length]);
+
+let tails = [];
+const MAXTAIL = 160;
+let last = performance.now();
+
+function draw(now){
+  const dt = now - last; last = now;
+  ctx.clearRect(0,0,W,H);
+
+  // draw faint heart outline
+  ctx.beginPath();
+  for(let a=0;a<=360;a+=4){ const r = a*(Math.PI/180); const pos = heartXY(r); const xx = W/2 + pos.x * Math.min(W,H)*0.02; const yy = H/2 - pos.y * Math.min(W,H)*0.02 -40; if(a===0) ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy); }
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,194,187,0.06)'; ctx.stroke();
+
+  for(let i=0;i<points.length;i++){
+    const p = points[i];
+    p.angle += p.speed * (dt/16);
+    const h = heartXY(p.angle);
+    const px = W/2 + h.x * Math.min(W,H) * 0.02;
+    const py = H/2 - h.y * Math.min(W,H) * 0.02 -40;
+    const wob = Math.sin(now * 0.001 * p.wob + i) * 5;
+    p.x += (px + wob - p.x) * 0.12; p.y += (py - p.y) * 0.12;
+
+    // push to tails
+    tails.push({x:p.x,y:p.y,i}); if(tails.length>MAXTAIL) tails.shift();
+
+    // draw glyph
+    ctx.save(); ctx.font = `${12 + (Math.sin(i*0.12 + now*0.002)*2)}px Poppins`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle = '#e8ffff'; ctx.shadowColor = 'rgba(0,194,187,0.95)'; ctx.shadowBlur = 12; ctx.fillText(glyphs[i], p.x, p.y);
+    ctx.restore();
+  }
+
+  // tails
+  for(let j=0;j<tails.length;j++){ const t = tails[j]; const alpha = j / tails.length; ctx.beginPath(); ctx.fillStyle = `rgba(0,194,187,${alpha*0.12})`; ctx.arc(t.x,t.y,2 + alpha*3,0,Math.PI*2); ctx.fill(); }
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- Cursor particles (hearts) ---------- */
+const aliveParticles = [];
+function spawnCursorParticle(x,y){
+  const el = document.createElement('div'); el.className='cursor-particle'; el.style.left = x+'px'; el.style.top = y+'px'; el.style.background = 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(0,194,187,0.95))'; el.style.width='16px'; el.style.height='16px'; el.style.borderRadius='6px'; document.body.appendChild(el);
+  const particle = {el, x, y, vx:(Math.random()-0.5)*2, vy:-1 - Math.random()*1.5, life:1}; aliveParticles.push(particle);
+}
+
+function updateCursorParticles(){ for(let i=aliveParticles.length-1;i>=0;i--){ const p = aliveParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.02; p.el.style.left = p.x+'px'; p.el.style.top = p.y+'px'; p.el.style.opacity = p.life; if(p.life<=0){ p.el.remove(); aliveParticles.splice(i,1); } } requestAnimationFrame(updateCursorParticles); }
+updateCursorParticles();
+
+let mouseTimeout;
+document.addEventListener('mousemove', (e)=>{ spawnCursorParticle(e.clientX, e.clientY); clearTimeout(mouseTimeout); mouseTimeout = setTimeout(()=>{ /* stop spawning rapidly */ },80); });
+document.addEventListener('click', (e)=>{ for(let i=0;i<4;i++) spawnCursorParticle(e.clientX + (Math.random()-0.5)*30, e.clientY + (Math.random()-0.5)*30); });
+
+/* ---------- Confetti (simple) ---------- */
+const confettiCanvas = document.getElementById('confettiCanvas'); const cg = confettiCanvas.getContext('2d'); function resizeConfetti(){ confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; } resizeConfetti(); window.addEventListener('resize', resizeConfetti);
+function launchConfetti(){ const pieces = []; for(let i=0;i<160;i++){ pieces.push({x:Math.random()*confettiCanvas.width, y:Math.random()*-200, vx:(Math.random()-0.5)*3, vy:2+Math.random()*4, size:6+Math.random()*8, color: i%2? '#00c2bb':'#f7c6c6', rot:Math.random()*360}); }
+ let ticks=0; function frame(){ ticks++; cg.clearRect(0,0,confettiCanvas.width, confettiCanvas.height); for(const p of pieces){ p.x+=p.vx; p.y+=p.vy; p.rot+=4; cg.save(); cg.translate(p.x,p.y); cg.rotate(p.rot*Math.PI/180); cg.fillStyle=p.color; cg.fillRect(-p.size/2,-p.size/2,p.size,p.size); cg.restore(); } if(ticks<200) requestAnimationFrame(frame); else cg.clearRect(0,0,confettiCanvas.width, confettiCanvas.height); } requestAnimationFrame(frame); }
+
+/* ---------- Modal & UI ---------- */
+const modal = document.getElementById('modal'); const modalTitle = document.getElementById('modalTitle'); const modalText = document.getElementById('modalText'); const btnSurprise = document.getElementById('btn-surprise'); const confettiBtn = document.getElementById('confettiBtn'); const melodyBtn = document.getElementById('melodyBtn'); const letterBtn = document.getElementById('letterBtn'); const closeModal = document.getElementById('closeModal'); const copyBtn = document.getElementById('copyBtn');
+
+function openModal(title, text){ modalTitle.textContent = title; modalText.innerHTML = text; modal.classList.add('open'); }
+function closeModalFn(){ modal.classList.remove('open'); }
+btnSurprise.addEventListener('click', ()=> openModal('Surprises', 'Try Confetti, Play Melody, or Open the Letter.')); confettiBtn.addEventListener('click', ()=>{ launchConfetti(); openModal('Confetti', 'Woohoo! 🎉'); }); melodyBtn.addEventListener('click', ()=>{ playMelody(); openModal('Memory Melody','A gentle melody is playing.'); }); letterBtn.addEventListener('click', ()=>{ openModal('Dear Jo', `My sweet Jo,<br><br>I made this for you. For your smile, your strength, and for the memory of our baby 🐶. You mean the world to me.<br><br>— Harshan`); }); closeModal.addEventListener('click', closeModalFn); copyBtn.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(location.href); openModal('Copied','Link copied to clipboard.'); }catch(e){ openModal('Copy failed','You can share the file manually.'); }});
+
+/* ---------- Melody (WebAudio) ---------- */
+let audioCtx = null; function playMelody(){ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const ctx = audioCtx; const notes = [440, 523.25, 659.25, 880]; let now = ctx.currentTime; for(let i=0;i<notes.length;i++){ const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = notes[i]; g.gain.value = 0; o.connect(g); g.connect(ctx.destination); o.start(now + i*0.35); g.gain.setValueAtTime(0, now + i*0.35); g.gain.linearRampToValueAtTime(0.09, now + i*0.35 + 0.02); g.gain.linearRampToValueAtTime(0, now + i*0.35 + 0.5); o.stop(now + i*0.35 + 0.6); } }
+
+/* startScene called when login succeeds */
+function startScene(){ // small gentle confetti
+  setTimeout(()=> launchConfetti(), 400);
+  // small greeting modal
+  setTimeout(()=> openModal('Welcome, Jo ❤️', 'Open Confetti or Play Melody above. Enjoy!'), 900);
+}
+
+/* helpful - allow pressing Enter to focus password */
+inputUser.addEventListener('keyup', (e)=>{ if(e.key==='Enter') inputPass.focus(); });
+
+</script>
+</body>
+</html>
